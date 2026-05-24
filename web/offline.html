@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - Schulbelohnungssystem</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .offline-container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .offline-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .offline-icon svg {
+            width: 40px;
+            height: 40px;
+            color: #f59e0b;
+        }
+
+        h1 {
+            color: #1e293b;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .offline-message {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .retry-button {
+            background: #0891b2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 16px;
+        }
+
+        .retry-button:hover {
+            background: #0e7490;
+        }
+
+        .retry-button:active {
+            transform: translateY(1px);
+        }
+
+        .status-text {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 16px;
+        }
+
+        .features-list {
+            text-align: left;
+            margin: 24px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .features-list h3 {
+            color: #475569;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .features-list ul {
+            list-style: none;
+        }
+
+        .features-list li {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .offline-container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .offline-message {
+                font-size: 14px;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .connecting {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="offline-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+            </svg>
+        </div>
+
+        <h1>Offline-Modus</h1>
+        
+        <p class="offline-message">
+            Sie sind derzeit offline. Das Schulbelohnungssystem versucht, die Verbindung wiederherzustellen.
+        </p>
+
+        <div class="features-list">
+            <h3>Verfügbar im Offline-Modus:</h3>
+            <ul>
+                <li>Bereits geladene Daten ansehen</li>
+                <li>Klassenübersicht</li>
+                <li>Punkte-Statistik</li>
+                <li>App-Einstellungen</li>
+            </ul>
+        </div>
+
+        <button class="retry-button" onclick="retryConnection()">
+            Verbindung wiederherstellen
+        </button>
+
+        <div class="status-text" id="statusText">
+            Prüfe Verbindung...
+        </div>
+    </div>
+
+    <script>
+        let retryCount = 0;
+        const maxRetries = 5;
+
+        function updateStatus(message, isConnecting = false) {
+            const statusElement = document.getElementById('statusText');
+            statusElement.textContent = message;
+            
+            if (isConnecting) {
+                statusElement.classList.add('connecting');
+            } else {
+                statusElement.classList.remove('connecting');
+            }
+        }
+
+        async function retryConnection() {
+            if (retryCount >= maxRetries) {
+                updateStatus('Bitte Internetverbindung prüfen und Seite neu laden');
+                return;
+            }
+
+            retryCount++;
+            updateStatus(`Verbindung wird hergestellt... (${retryCount}/${maxRetries})`, true);
+
+            try {
+                const response = await fetch('/', { 
+                    method: 'HEAD',
+                    cache: 'no-cache'
+                });
+
+                if (response.ok) {
+                    updateStatus('Verbindung erfolgreich!');
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1000);
+                } else {
+                    throw new Error('Network response was not ok');
+                }
+            } catch (error) {
+                updateStatus(`Verbindung fehlgeschlagen... (${retryCount}/${maxRetries})`);
+                
+                // Auto-retry after delay
+                if (retryCount < maxRetries) {
+                    setTimeout(retryConnection, 3000);
+                } else {
+                    updateStatus('Bitte Internetverbindung prüfen und Seite neu laden');
+                }
+            }
+        }
+
+        // Auto-retry on page load
+        window.addEventListener('load', () => {
+            setTimeout(retryConnection, 2000);
+        });
+
+        // Listen for online/offline events
+        window.addEventListener('online', () => {
+            updateStatus('Verbindung wiederhergestellt!');
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        });
+
+        window.addEventListener('offline', () => {
+            updateStatus('Verbindung unterbrochen');
+        });
+
+        // Periodic connection check
+        setInterval(async () => {
+            if (navigator.onLine) {
+                try {
+                    await fetch('/', { method: 'HEAD', cache: 'no-cache' });
+                    if (retryCount > 0) {
+                        window.location.reload();
+                    }
+                } catch (error) {
+                    // Still offline
+                }
+            }
+        }, 30000); // Check every 30 seconds
+    </script>
+</body>
+</html>

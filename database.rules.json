@@ -1,0 +1,36 @@
+{
+  "rules": {
+    "leaderboards": {
+      "$schoolId": {
+        ".read": "root.child('schools').child($schoolId).child('leaderboardAccessMode').val() === 'public' || (root.child('schools').child($schoolId).child('leaderboardAccessMode').val() === 'private' && auth != null)",
+        "classes": {
+          ".read": "root.child('schools').child($schoolId).child('leaderboardAccessMode').val() === 'public' || (root.child('schools').child($schoolId).child('leaderboardAccessMode').val() === 'private' && auth != null)",
+          ".write": "auth != null",
+          "$classId": {
+            ".write": "auth != null && root.child('_auth_schools').child(auth.uid).child($schoolId).exists()"
+          }
+        },
+        "meta": {
+          ".read": "root.child('schools').child($schoolId).child('leaderboardAccessMode').val() === 'public' || (root.child('schools').child($schoolId).child('leaderboardAccessMode').val() === 'private' && auth != null)",
+          ".write": "auth != null"
+        }
+      }
+    },
+    "_auth_schools": {
+      ".read": false,
+      ".write": false
+    },
+    "schools": {
+      "$schoolId": {
+        "leaderboardAccessMode": {
+          ".read": "auth != null && root.child('_auth_schools').child(auth.uid).child($schoolId).exists()",
+          ".write": "auth != null && root.child('_auth_schools').child(auth.uid).child($schoolId).exists()"
+        },
+        "leaderboardCredentials": {
+          ".read": "auth != null && root.child('_auth_schools').child(auth.uid).child($schoolId).exists()",
+          ".write": "auth != null && root.child('_auth_schools').child(auth.uid).child($schoolId).exists()"
+        }
+      }
+    }
+  }
+}

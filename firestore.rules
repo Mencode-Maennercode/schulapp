@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow reading school list and whitelist for login lookup (before auth)
+    match /schools/{schoolId} {
+      allow read: if true;
+      
+      match /whitelist/{email} {
+        allow read: if true;
+      }
+    }
+    
+    // All other documents require authentication
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

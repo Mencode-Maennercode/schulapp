@@ -1,0 +1,26 @@
+{
+  "name": "school-reward-system",
+  "version": "1.0.0",
+  "description": "A cross-platform school reward system — class-vs-class points competition with real-time leaderboards.",
+  "scripts": {
+    "build": "flutter build web --release",
+    "build:canvaskit": "flutter build web --web-renderer canvaskit --release",
+    "build:html": "flutter build web --web-renderer html --release",
+    "dev": "flutter run -d chrome --web-port=3000",
+    "clean": "flutter clean",
+    "get": "flutter pub get"
+  },
+  "keywords": [
+    "flutter",
+    "education",
+    "school",
+    "reward-system",
+    "leaderboard",
+    "pwa"
+  ],
+  "author": "School Reward System",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

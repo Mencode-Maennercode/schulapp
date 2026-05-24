@@ -1,0 +1,141 @@
+{
+  "name": "Schulbelohnungssystem",
+  "short_name": "Schulbelohnung",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "window-controls-overlay", "minimal-ui"],
+  "background_color": "#f8fafc",
+  "theme_color": "#0891b2",
+  "description": "Klassenwettbewerb - Punkte sammeln und Klassen motivieren",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "lang": "de",
+  "dir": "ltr",
+  "categories": ["education", "productivity"],
+  "screenshots": [
+    {
+      "src": "screenshots/desktop-1.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Dashboard mit Klassenübersicht"
+    },
+    {
+      "src": "screenshots/mobile-1.png", 
+      "sizes": "375x667",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Mobile Ansicht der Bestenliste"
+    }
+  ],
+  "icons": [
+    {
+      "src": "icons/Icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/Icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-monochrome-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "monochrome"
+    },
+    {
+      "src": "icons/Icon-monochrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "monochrome"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Bestenliste",
+      "short_name": "Bestenliste",
+      "description": "Aktuelle Klassen-Bestenliste ansehen",
+      "url": "/leaderboard",
+      "icons": [
+        {
+          "src": "icons/shortcut-leaderboard.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Punkte eintragen",
+      "short_name": "Punkte",
+      "description": "Punkte für Klassen eintragen",
+      "url": "/points",
+      "icons": [
+        {
+          "src": "icons/shortcut-points.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+schulbelohnung",
+      "url": "/handle?type=%s"
+    }
+  ]
+}

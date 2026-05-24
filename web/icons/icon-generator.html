@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .icon-preview {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            background: linear-gradient(135deg, #0891b2, #0e7490);
+            border-radius: 25%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .icon-preview svg {
+            width: 60%;
+            height: 60%;
+            fill: white;
+        }
+        .download-btn {
+            background: #0891b2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        .download-btn:hover {
+            background: #0e7490;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Schulbelohnungssystem PWA Icons</h1>
+        
+        <div class="instructions">
+            <h3>Manuelle Icon-Erstellung:</h3>
+            <p>Da wir programmatisch keine Icons erstellen können, folgen Sie diesen Schritten:</p>
+            <ol>
+                <li>Öffnen Sie ein Grafikprogramm (Canva, Figma, Photoshop)</li>
+                <li>Erstellen Sie ein 512x512px Bild mit:</li>
+                <ul>
+                    <li>Hintergrund: Gradient von #0891b2 zu #0e7490</li>
+                    <li>Icon: Trophäe/Schul-Icon in Weiß</li>
+                    <li>Ecken: Abgerundet (ca. 20% Radius)</li>
+                </ul>
+                <li>Exportieren Sie als PNG in diesen Größen:</li>
+                <ul>
+                    <li>192x192px (Icon-192.png)</li>
+                    <li>512x512px (Icon-512.png)</li>
+                    <li>192x192px maskable (Icon-maskable-192.png)</li>
+                    <li>512x512px maskable (Icon-maskable-512.png)</li>
+                </ul>
+                <li>Speichern Sie alle im Ordner /web/icons/</li>
+            </ol>
+        </div>
+
+        <div class="icon-preview">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L14.09 8.26L21 9.27L16.5 13.97L17.82 21L12 17.77L6.18 21L7.5 13.97L3 9.27L9.91 8.26L12 2Z"/>
+                <path d="M7 13C7 13 8 15 12 15C16 15 17 13 17 13" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="9" cy="10" r="1" fill="white"/>
+                <circle cx="15" cy="10" r="1" fill="white"/>
+            </svg>
+        </div>
+
+        <h3>Icon-Vorschau:</h3>
+        <p>Dieses Design wird für die PWA Icons verwendet:</p>
+        
+        <div style="display: flex; justify-content: space-around; margin: 20px 0;">
+            <div style="text-align: center;">
+                <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #0891b2, #0e7490); border-radius: 12px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <path d="M12 2L14.09 8.26L21 9.27L16.5 13.97L17.82 21L12 17.77L6.18 21L7.5 13.97L3 9.27L9.91 8.26L12 2Z"/>
+                    </svg>
+                </div>
+                <small>48x48</small>
+            </div>
+            <div style="text-align: center;">
+                <div style="width: 96px; height: 96px; background: linear-gradient(135deg, #0891b2, #0e7490); border-radius: 20px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="white">
+                        <path d="M12 2L14.09 8.26L21 9.27L16.5 13.97L17.82 21L12 17.77L6.18 21L7.5 13.97L3 9.27L9.91 8.26L12 2Z"/>
+                    </svg>
+                </div>
+                <small>96x96</small>
+            </div>
+            <div style="text-align: center;">
+                <div style="width: 192px; height: 192px; background: linear-gradient(135deg, #0891b2, #0e7490); border-radius: 38px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center;">
+                    <svg width="96" height="96" viewBox="0 0 24 24" fill="white">
+                        <path d="M12 2L14.09 8.26L21 9.27L16.5 13.97L17.82 21L12 17.77L6.18 21L7.5 13.97L3 9.27L9.91 8.26L12 2Z"/>
+                    </svg>
+                </div>
+                <small>192x192</small>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>Alternative: Online-Icon-Generator</h3>
+            <p>Sie können auch Online-Tools verwenden:</p>
+            <ul>
+                <li><a href="https://pwa-asset-generator.github.io/" target="_blank">PWA Asset Generator</a></li>
+                <li><a href="https://www.pwabuilder.com/imageGenerator" target="_blank">PWA Builder</a></li>
+                <li><a href="https://realfavicongenerator.net/" target="_blank">Favicon Generator</a></li>
+            </ul>
+        </div>
+
+        <button class="download-btn" onclick="window.print()">
+            🖨️ Drucke diese Seite als Referenz
+        </button>
+    </div>
+
+    <script>
+        // Auto-generate download links when icons exist
+        function checkForIcons() {
+            const icons = [
+                'Icon-192.png',
+                'Icon-512.png', 
+                'Icon-maskable-192.png',
+                'Icon-maskable-512.png'
+            ];
+
+            icons.forEach(icon => {
+                const img = new Image();
+                img.onload = function() {
+                    console.log(`Icon ${icon} gefunden`);
+                };
+                img.onerror = function() {
+                    console.log(`Icon ${icon} noch nicht erstellt`);
+                };
+                img.src = `icons/${icon}`;
+            });
+        }
+
+        checkForIcons();
+    </script>
+</body>
+</html>

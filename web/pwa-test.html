@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Test - Schulbelohnungssystem</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f8fafc;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button {
+            background: #0891b2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0e7490; }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+        .feature-card h4 { margin: 0 0 10px 0; color: #0891b2; }
+        .feature-card p { margin: 0; color: #64748b; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 PWA Test Dashboard</h1>
+        <p>Diese Seite testet die PWA-Funktionalität des Schulbelohnungssystems.</p>
+        
+        <div class="test-grid">
+            <div class="feature-card">
+                <h4>📱 Device Detection</h4>
+                <p id="device-info">Prüfe Gerät...</p>
+            </div>
+            <div class="feature-card">
+                <h4>🌐 Browser Support</h4>
+                <p id="browser-info">Prüfe Browser...</p>
+            </div>
+            <div class="feature-card">
+                <h4>📦 PWA Status</h4>
+                <p id="pwa-status">Prüfe PWA...</p>
+            </div>
+            <div class="feature-card">
+                <h4>🔄 Service Worker</h4>
+                <p id="sw-status">Prüfe SW...</p>
+            </div>
+        </div>
+
+        <h2>🧪 PWA Tests</h2>
+        <button onclick="testDeviceDetection()">Device Detection Test</button>
+        <button onclick="testPWAFeatures()">PWA Features Test</button>
+        <button onclick="testServiceWorker()">Service Worker Test</button>
+        <button onclick="testInstallPrompt()">Install Prompt Test</button>
+        <button onclick="testOfflineMode()">Offline Mode Test</button>
+        
+        <div id="test-results"></div>
+    </div>
+
+    <div class="container">
+        <h2>📊 Live Status</h2>
+        <div id="live-status">
+            <div class="status info">Initialisiere Tests...</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>🔧 Debug Information</h2>
+        <pre id="debug-info" style="background: #f1f5f9; padding: 15px; border-radius: 6px; overflow: auto;">
+Lade Debug-Informationen...
+        </pre>
+    </div>
+
+    <script>
+        let testResults = [];
+
+        function addStatus(message, type = 'info') {
+            const statusDiv = document.createElement('div');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            document.getElementById('live-status').appendChild(statusDiv);
+        }
+
+        function addTestResult(test, result, details = '') {
+            testResults.push({ test, result, details, timestamp: new Date() });
+            updateResultsDisplay();
+        }
+
+        function updateResultsDisplay() {
+            const resultsDiv = document.getElementById('test-results');
+            resultsDiv.innerHTML = testResults.map(r => `
+                <div class="status ${r.result === 'success' ? 'success' : r.result === 'warning' ? 'warning' : 'error'}">
+                    <strong>${r.test}:</strong> ${r.result}
+                    ${details ? `<br><small>${r.details}</small>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function testDeviceDetection() {
+            addStatus('Starte Device Detection Test...', 'info');
+            
+            const deviceInfo = {
+                userAgent: navigator.userAgent,
+                platform: navigator.platform,
+                language: navigator.language,
+                isMobile: /Mobile|Android|iPhone|iPad|iPod/.test(navigator.userAgent),
+                isIOS: /iPhone|iPad|iPod/.test(navigator.userAgent),
+                isAndroid: /Android/.test(navigator.userAgent),
+                isSafari: /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent),
+                isChrome: /Chrome/.test(navigator.userAgent) && !/Edge/.test(navigator.userAgent),
+                isStandalone: window.matchMedia('(display-mode: standalone)').matches,
+                screenWidth: screen.width,
+                screenHeight: screen.height,
+                viewportWidth: window.innerWidth,
+                viewportHeight: window.innerHeight,
+            };
+
+            document.getElementById('device-info').innerHTML = `
+                <strong>Mobile:</strong> ${deviceInfo.isMobile ? '✅' : '❌'}<br>
+                <strong>iOS:</strong> ${deviceInfo.isIOS ? '✅' : '❌'}<br>
+                <strong>Android:</strong> ${deviceInfo.isAndroid ? '✅' : '❌'}<br>
+                <strong>Standalone:</strong> ${deviceInfo.isStandalone ? '✅' : '❌'}
+            `;
+
+            document.getElementById('browser-info').innerHTML = `
+                <strong>Safari:</strong> ${deviceInfo.isSafari ? '✅' : '❌'}<br>
+                <strong>Chrome:</strong> ${deviceInfo.isChrome ? '✅' : '❌'}<br>
+                <strong>Language:</strong> ${deviceInfo.language}<br>
+                <strong>Platform:</strong> ${deviceInfo.platform}
+            `;
+
+            addTestResult('Device Detection', 'success', `Mobile: ${deviceInfo.isMobile}, iOS: ${deviceInfo.isIOS}, Android: ${deviceInfo.isAndroid}`);
+            addStatus('Device Detection Test abgeschlossen', 'success');
+        }
+
+        function testPWAFeatures() {
+            addStatus('Starte PWA Features Test...', 'info');
+            
+            const features = {
+                serviceWorker: 'serviceWorker' in navigator,
+                beforeInstallPrompt: 'BeforeInstallPromptEvent' in window,
+                manifest: !!document.querySelector('link[rel="manifest"]'),
+                standalone: window.matchMedia('(display-mode: standalone)').matches,
+                webAppCapable: navigator.standalone !== undefined,
+            };
+
+            const allSupported = Object.values(features).every(f => f);
+            const result = allSupported ? 'success' : 'warning';
+            
+            document.getElementById('pwa-status').innerHTML = Object.entries(features)
+                .map(([key, supported]) => `<strong>${key}:</strong> ${supported ? '✅' : '❌'}`)
+                .join('<br>');
+
+            addTestResult('PWA Features', result, `Unterstützte Features: ${Object.values(features).filter(f => f).length}/${Object.keys(features).length}`);
+            addStatus('PWA Features Test abgeschlossen', allSupported ? 'success' : 'warning');
+        }
+
+        function testServiceWorker() {
+            addStatus('Starte Service Worker Test...', 'info');
+            
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(registrations => {
+                    if (registrations.length > 0) {
+                        const registration = registrations[0];
+                        const swInfo = {
+                            scope: registration.scope,
+                            active: !!registration.active,
+                            installing: !!registration.installing,
+                            waiting: !!registration.waiting,
+                        };
+                        
+                        document.getElementById('sw-status').innerHTML = `
+                            <strong>Registriert:</strong> ✅<br>
+                            <strong>Aktiv:</strong> ${swInfo.active ? '✅' : '❌'}<br>
+                            <strong>Scope:</strong> ${swInfo.scope}
+                        `;
+                        
+                        addTestResult('Service Worker', 'success', 'Service Worker erfolgreich registriert');
+                        addStatus('Service Worker Test abgeschlossen', 'success');
+                    } else {
+                        document.getElementById('sw-status').innerHTML = '<strong>Registriert:</strong> ❌';
+                        addTestResult('Service Worker', 'error', 'Kein Service Worker gefunden');
+                        addStatus('Service Worker Test fehlgeschlagen', 'error');
+                    }
+                }).catch(error => {
+                    addTestResult('Service Worker', 'error', error.message);
+                    addStatus('Service Worker Test fehlgeschlagen', 'error');
+                });
+            } else {
+                document.getElementById('sw-status').innerHTML = '<strong>Unterstützt:</strong> ❌';
+                addTestResult('Service Worker', 'error', 'Service Worker nicht unterstützt');
+                addStatus('Service Worker nicht unterstützt', 'error');
+            }
+        }
+
+        function testInstallPrompt() {
+            addStatus('Starte Install Prompt Test...', 'info');
+            
+            // Simuliere beforeinstallprompt Event
+            let deferredPrompt = null;
+            
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                addStatus('Install Prompt Event empfangen', 'success');
+            });
+
+            // Prüfe ob Prompt verfügbar wäre
+            const isSupported = 'BeforeInstallPromptEvent' in window || navigator.userAgent.includes('Chrome');
+            
+            if (isSupported) {
+                addTestResult('Install Prompt', 'success', 'Install Prompt wird unterstützt');
+                addStatus('Install Prompt Test abgeschlossen', 'success');
+            } else {
+                addTestResult('Install Prompt', 'warning', 'Install Prompt nicht unterstützt (manuelle Installation erforderlich)');
+                addStatus('Install Prompt nicht unterstützt', 'warning');
+            }
+        }
+
+        function testOfflineMode() {
+            addStatus('Starte Offline Mode Test...', 'info');
+            
+            // Prüfe Online/Offline Status
+            const isOnline = navigator.onLine;
+            
+            addStatus(`Aktueller Status: ${isOnline ? 'Online' : 'Offline'}`, isOnline ? 'success' : 'warning');
+            
+            // Simuliere Offline-Wechsel
+            window.addEventListener('online', () => addStatus('Verbindung wiederhergestellt', 'success'));
+            window.addEventListener('offline', () => addStatus('Verbindung unterbrochen', 'warning'));
+            
+            addTestResult('Offline Mode', isOnline ? 'success' : 'warning', `Status: ${isOnline ? 'Online' : 'Offline'}`);
+            addStatus('Offline Mode Test abgeschlossen', 'success');
+        }
+
+        function updateDebugInfo() {
+            const debugInfo = {
+                timestamp: new Date().toISOString(),
+                userAgent: navigator.userAgent,
+                platform: navigator.platform,
+                language: navigator.language,
+                cookieEnabled: navigator.cookieEnabled,
+                onLine: navigator.onLine,
+                hardwareConcurrency: navigator.hardwareConcurrency,
+                deviceMemory: navigator.deviceMemory,
+                screen: {
+                    width: screen.width,
+                    height: screen.height,
+                    colorDepth: screen.colorDepth,
+                    pixelDepth: screen.pixelDepth,
+                },
+                window: {
+                    innerWidth: window.innerWidth,
+                    innerHeight: window.innerHeight,
+                    outerWidth: window.outerWidth,
+                    outerHeight: window.outerHeight,
+                },
+                features: {
+                    serviceWorker: 'serviceWorker' in navigator,
+                    beforeInstallPrompt: 'BeforeInstallPromptEvent' in window,
+                    manifest: !!document.querySelector('link[rel="manifest"]'),
+                    standalone: window.matchMedia('(display-mode: standalone)').matches,
+                }
+            };
+            
+            document.getElementById('debug-info').textContent = JSON.stringify(debugInfo, null, 2);
+        }
+
+        // Auto-Run Tests
+        window.addEventListener('load', () => {
+            addStatus('PWA Test Dashboard geladen', 'success');
+            testDeviceDetection();
+            testPWAFeatures();
+            testServiceWorker();
+            testInstallPrompt();
+            testOfflineMode();
+            updateDebugInfo();
+            
+            // Update Debug Info alle 5 Sekunden
+            setInterval(updateDebugInfo, 5000);
+        });
+
+        // Live Status Updates
+        setInterval(() => {
+            const isOnline = navigator.onLine;
+            const statusDiv = document.getElementById('live-status');
+            const lastStatus = statusDiv.lastElementChild;
+            
+            if (lastStatus && !lastStatus.textContent.includes('Live Status')) {
+                const liveStatus = document.createElement('div');
+                liveStatus.className = `status ${isOnline ? 'success' : 'warning'}`;
+                liveStatus.textContent = `[Live] Status: ${isOnline ? 'Online' : 'Offline'}`;
+                statusDiv.appendChild(liveStatus);
+                
+                // Entferne alte Live Status
+                const allStatuses = statusDiv.querySelectorAll('.status');
+                if (allStatuses.length > 10) {
+                    statusDiv.removeChild(allStatuses[0]);
+                }
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
